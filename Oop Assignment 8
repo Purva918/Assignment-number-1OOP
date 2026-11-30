@@ -1,0 +1,61 @@
+#include <iostream>
+using namespace std;
+
+class Person
+{
+public:
+    string name;
+
+    void getPerson()
+    {
+        cout << "Enter Name: ";
+        cin >> name;
+    }
+};
+
+class Employee : public Person
+{
+public:
+    int empid;
+
+    void getEmployee()
+    {
+        getPerson();
+        cout << "Enter Employee ID: ";
+        cin >> empid;
+    }
+};
+
+class Manager : public Employee
+{
+public:
+    string department;
+
+    void getManager()
+    {
+        getEmployee();
+        cout << "Enter Department: ";
+        cin >> department;
+    }
+
+    void display()
+    {
+        cout << "\nName: " << name;
+        cout << "\nEmployee ID: " << empid;
+        cout << "\nDepartment: " << department;
+    }
+};
+
+int main()
+{
+    Manager m;
+    m.getManager();
+    m.display();
+
+    return 0;
+}
+
+Output:-
+Name: Rahul
+Employee ID: 501
+Department: HR
